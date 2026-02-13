@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Serce</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        overflow: hidden;
+
+        /* Ładne romantyczne tło */
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    }
+
+    img {
+        width: 300px;
+        height: auto;
+        margin-bottom: 20px;
+    }
+
+    h1 {
+        margin-bottom: 20px;
+        font-size: 40px;
+        color: white;
+        text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    }
+
+    .buttons {
+        display: flex;
+        gap: 30px;
+        margin-bottom: 30px;
+    }
+
+    button {
+        padding: 15px 35px;
+        font-size: 20px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: 0.3s;
+        color: white;
+        font-weight: bold;
+    }
+
+    #btnA {
+        background-color: #2ecc71; /* zielony TAK */
+    }
+
+    #btnA:hover {
+        transform: scale(1.1);
+    }
+
+    #btnB {
+        background-color: #e74c3c; /* czerwony NIE */
+        position: relative;
+    }
+
+</style>
+</head>
+
+<body>
+
+<img id="valentineGif" src="serduszka.gif" alt="Walentynkowy gif">
+
+<h1 id="title">Zostaniesz Moją Walentynką?</h1>
+
+<div class="buttons" id="buttonContainer">
+    <button id="btnA">Tak 💚</button>
+    <button id="btnB">Nie ❤️</button>
+</div>
+
+<script>
+    const btnA = document.getElementById("btnA");
+    const btnB = document.getElementById("btnB");
+    const title = document.getElementById("title");
+    const gif = document.getElementById("valentineGif");
+    const buttonContainer = document.getElementById("buttonContainer");
+
+    // Kliknięcie TAK
+    btnA.addEventListener("click", () => {
+        title.textContent = "Kocham Cię! ❤️";
+        gif.src = "nowy.gif";
+
+        // usunięcie przycisków
+        buttonContainer.remove();
+    });
+
+    // Uciekający NIE
+    btnB.addEventListener("mouseenter", () => {
+        const buttonWidth = btnB.offsetWidth;
+        const buttonHeight = btnB.offsetHeight;
+
+        const maxX = window.innerWidth - buttonWidth;
+        const maxY = window.innerHeight - buttonHeight;
+
+        const randomX = Math.random() * maxX;
+        const randomY = Math.random() * maxY;
+
+        btnB.style.position = "fixed";
+        btnB.style.left = randomX + "px";
+        btnB.style.top = randomY + "px";
+    });
+</script>
+
+</body>
+</html>
